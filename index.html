@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airtel Payment Bank - Authorized Partner Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #E10000 0%, #FF3333 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #E10000 0%, #FF3333 100%);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(30deg);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo-icon {
+            font-size: 36px;
+            color: #FFFFFF;
+        }
+        
+        .logo-text {
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .authorized-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 15px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .content-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            color: #E10000;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        h3 {
+            color: #E10000;
+            margin: 25px 0 15px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+        }
+        
+        .tool-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .benefit-card {
+            background: #FFEBEE;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            border-left: 4px solid #E10000;
+            transition: transform 0.3s ease;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .benefit-icon {
+            font-size: 24px;
+            color: #E10000;
+            margin-bottom: 10px;
+        }
+        
+        .benefit-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #E10000;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+            text-align: left;
+            max-width: 400px;
+            margin: 0 auto 25px;
+        }
+        
+        .input-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: border-color 0.3s;
+        }
+        
+        .input-wrapper:focus-within {
+            border-color: #E10000;
+        }
+        
+        .input-wrapper span {
+            background-color: #f5f5f5;
+            padding: 0 18px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            color: #555;
+            border-right: 2px solid #e0e0e0;
+            font-size: 17px;
+        }
+        
+        .input-wrapper input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 0 18px;
+            height: 60px;
+            font-size: 17px;
+            font-weight: 500;
+        }
+        
+        .text-input {
+            width: 100%;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px 18px;
+            font-size: 17px;
+            font-weight: 500;
+            transition: border-color 0.3s;
+        }
+        
+        .text-input:focus {
+            outline: none;
+            border-color: #E10000;
+        }
+        
+        .apply-btn {
+            background: linear-gradient(135deg, #E10000 0%, #FF3333 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 18px 40px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(225, 0, 0, 0.3);
+        }
+        
+        .apply-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(225, 0, 0, 0.4);
+        }
+        
+        .apply-btn:active {
+            transform: translateY(0);
+        }
+        
+        .apply-btn:disabled {
+            background: #b0b0b0;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            margin-top: 30px;
+        }
+        
+        .note {
+            background: #FFEBEE;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 14px;
+            border-left: 4px solid #E10000;
+            max-width: 600px;
+            margin: 20px auto 0;
+        }
+        
+        .services-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .service-item {
+            background: #FFCDD2;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #B71C1C;
+            border: 1px solid #EF9A9A;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .stat-item {
+            padding: 20px;
+        }
+        
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: #E10000;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .bank-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .feature-item {
+            text-align: center;
+            padding: 15px;
+        }
+        
+        .feature-icon {
+            font-size: 32px;
+            color: #E10000;
+            margin-bottom: 10px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .form-column {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            header {
+                padding: 20px 0;
+                border-radius: 0 0 15px 15px;
+            }
+            
+            .logo-text {
+                font-size: 26px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .content-section, .tool-section {
+                padding: 20px;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .apply-btn {
+                padding: 16px 30px;
+                font-size: 18px;
+            }
+            
+            .stats-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .input-wrapper span, .input-wrapper input {
+                height: 55px;
+                font-size: 16px;
+            }
+            
+            .bank-features {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .form-column {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-mobile-alt logo-icon"></i>
+                <div class="logo-text">Airtel Payment Bank</div>
+            </div>
+            <h1>Authorized Partner Portal</h1>
+            <p class="subtitle">Digital Banking Solutions for Modern India</p>
+            <div class="authorized-badge">
+                <i class="fas fa-check-circle"></i> Verified Banking Partner
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="content-section">
+            <h2>Official Authorization Notice</h2>
+            
+            <p>We are pleased to announce that our organization has been formally authorized as an official partner to distribute Airtel Payment Bank products and services. This authorization comes after a rigorous verification process and adherence to all compliance requirements set forth by Airtel Payments Bank Limited.</p>
+            
+            <h3>About Our Authorization</h3>
+            <p>As an authorized banking partner, we have been granted exclusive rights to distribute Airtel Payment Bank products through approved channels. Our partnership ensures that all promotional activities maintain the highest standards of integrity and compliance with RBI banking regulations.</p>
+            
+            <p>The authorization includes:</p>
+            <ul>
+                <li>Legal rights to promote Airtel Payment Bank products and services</li>
+                <li>Access to official banking documentation and materials</li>
+                <li>Compliance with all RBI payment bank regulations</li>
+                <li>Regular audits to maintain authorization status</li>
+                <li>Direct communication channel with Airtel compliance team</li>
+            </ul>
+            
+            <div class="stats-container">
+                <div class="stat-item">
+                    <span class="stat-number">5Cr+</span>
+                    <span class="stat-label">Customers</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">500K+</span>
+                    <span class="stat-label">Banking Points</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Digital Banking</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">99.9%</span>
+                    <span class="stat-label">Uptime</span>
+                </div>
+            </div>
+            
+            <h3>Comprehensive Payment Bank Services</h3>
+            <p>Airtel Payment Bank offers a wide range of digital financial services to meet all your banking needs with convenience and security.</p>
+            
+            <div class="services-list">
+                <div class="service-item">Savings Account</div>
+                <div class="service-item">Digital Payments</div>
+                <div class="service-item">Money Transfer</div>
+                <div class="service-item">Bill Payments</div>
+                <div class="service-item">Airtel Thanks Benefits</div>
+                <div class="service-item">Cash Deposit</div>
+                <div class="service-item">Cash Withdrawal</div>
+                <div class="service-item">Insurance</div>
+            </div>
+            
+            <div class="bank-features">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="feature-title">Digital First</div>
+                    <p>Banking through mobile app</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="feature-title">Secure</div>
+                    <p>Advanced security features</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="feature-title">Interest</div>
+                    <p>2.5% interest on savings</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <div class="feature-title">Zero Balance</div>
+                    <p>No minimum balance required</p>
+                </div>
+            </div>
+            
+            <div class="note">
+                <p><strong>Important:</strong> All applications processed through this portal are handled with the highest security standards. Your financial information is protected as per RBI guidelines and Airtel Payment Bank's privacy policy.</p>
+            </div>
+            
+            <h3>Why Choose Airtel Payment Bank?</h3>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="benefit-title">Instant Account Opening</div>
+                    <p>Open your account in minutes with video KYC</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="benefit-title">Digital Banking</div>
+                    <p>Complete banking through mobile app</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="benefit-title">Interest Earnings</div>
+                    <p>Earn 2.5% interest on savings account</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="benefit-title">Wide Network</div>
+                    <p>Access to 500,000+ banking points</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="tool-section">
+            <h2>Apply for Airtel Payment Bank</h2>
+            <p>Start your digital banking journey. Fill in the details below to get started with Airtel Payment Bank services.</p>
+            
+            <div class="form-row">
+                <div class="form-column">
+                    <div class="input-group">
+                        <label class="input-label">Executive Name</label>
+                        <input type="text" class="text-input" id="executiveName" placeholder="Enter executive name">
+                    </div>
+                </div>
+                <div class="form-column">
+                    <div class="input-group">
+                        <label class="input-label">Customer Mobile Number</label>
+                        <div class="input-wrapper">
+                            <span>+91</span>
+                            <input type="text" id="customerNumber" placeholder="Enter 10 digit number" maxlength="10">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="apply-btn" id="applyBtn">
+                <i class="fas fa-paper-plane"></i> Generate & Apply
+            </button>
+            
+            <div class="note">
+                <p><strong>Note:</strong> This application is processed through our authorized partner system. All financial information provided is secure, confidential, and protected as per RBI regulations.</p>
+            </div>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="benefit-title">Secure Application</div>
+                    <p>Your financial data is protected with bank-level security</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="benefit-title">Quick Processing</div>
+                    <p>Fast approval and instant account activation</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="benefit-title">Video KYC</div>
+                    <p>Complete KYC from home via video call</p>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>© 2023 Airtel Payment Bank Authorized Partner Portal. All rights reserved.</p>
+            <p>This portal is operated by an officially authorized partner of Airtel Payments Bank Limited.</p>
+            <p>Banking services are subject to terms and conditions of Airtel Payments Bank Limited</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const executiveNameInput = document.getElementById('executiveName');
+            const customerNumberInput = document.getElementById('customerNumber');
+            const applyBtn = document.getElementById('applyBtn');
+            
+            // Master Link for Airtel Payment Bank
+            const masterLink = 'https://digital.huntlead.org/c?o=21553249&m=2580&a=698145';
+            
+            // Auto-enable Apply button when valid inputs are entered
+            function validateForm() {
+                const executiveName = executiveNameInput.value.trim();
+                const customerNumber = customerNumberInput.value.trim();
+                
+                const isNameValid = executiveName.length > 0;
+                const isNumberValid = /^[0-9]{10}$/.test(customerNumber);
+                
+                applyBtn.disabled = !(isNameValid && isNumberValid);
+            }
+            
+            executiveNameInput.addEventListener('input', function() {
+                validateForm();
+            });
+            
+            customerNumberInput.addEventListener('input', function() {
+                this.value = this.value.replace(/[^0-9]/g, '');
+                if (this.value.length > 10) {
+                    this.value = this.value.slice(0, 10);
+                }
+                validateForm();
+            });
+            
+            // Redirect to tracking link when Apply button is clicked
+            applyBtn.addEventListener('click', function() {
+                const executiveName = executiveNameInput.value.trim();
+                const customerNumber = customerNumberInput.value.trim();
+                
+                if (executiveName && /^\d{10}$/.test(customerNumber)) {
+                    // Generate the tracking link with both parameters
+                    const trackingLink = `${masterLink}&aff_click_id=${encodeURIComponent(executiveName)}&sub_aff_id=${customerNumber}`;
+                    
+                    // Redirect to the tracking link
+                    window.open(trackingLink, '_blank');
+                } else {
+                    alert('Please enter both executive name and a valid 10-digit mobile number');
+                    if (!executiveName) executiveNameInput.focus();
+                    else customerNumberInput.focus();
+                }
+            });
+            
+            // Initially disable the Apply button
+            applyBtn.disabled = true;
+        });
+    </script>
+</body>
+</html>
